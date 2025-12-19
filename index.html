@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literasi Keuangan Terintegrasi untuk Remaja</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-dark: linear-gradient(135deg, #2a2d3e 0%, #1c1e2c 100%);
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-green: #00ff9d;
+            --electric-purple: #9d4edd;
+            --vivid-yellow: #ffd60a;
+            --deep-space: #0a0e17;
+            --star-white: #f8f9fa;
+            --shadow-glow: 0 0 20px rgba(0, 243, 255, 0.3);
+            --radius-lg: 20px;
+            --radius-sm: 12px;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.7;
+            color: var(--star-white);
+            background-color: var(--deep-space);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--neon-blue);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-pink);
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .circle-3 {
+            width: 350px;
+            height: 350px;
+            background: var(--neon-green);
+            bottom: 10%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--gradient-5);
+            bottom: 0;
+            left: 20%;
+            border-radius: 2px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(10, 14, 23, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            transition: left 0.4s ease;
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 0 8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+            to { text-shadow: 0 0 20px var(--neon-pink), 0 0 30px var(--neon-pink); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gradient-5);
+            color: var(--deep-space);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-2);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 50px;
+        }
+
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 23, 0.8);
+            z-index: -1;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-3);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 243, 255, 0.2);
+            border-color: rgba(0, 243, 255, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Interactive Calculator */
+        .calculator-section {
+            background: var(--gradient-dark);
+            border-radius: var(--radius-lg);
+            padding: 4rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,243,255,0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .calculator {
+            position: relative;
+            z-index: 1;
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--neon-blue);
+        }
+
+        .form-control {
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+
+        .calculator-result {
+            grid-column: span 2;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 1rem 0;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        /* Learning Modules */
+        .modules-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(157, 78, 221, 0.3);
+        }
+
+        .module-header {
+            background: var(--gradient-2);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .module-card:hover .module-header::before {
+            transform: translateX(100%);
+        }
+
+        .module-body {
+            padding: 2rem;
+        }
+
+        .module-body ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-body li {
+            margin-bottom: 0.8rem;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .module-body li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        /* Tips */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border-top: 5px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-5);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(250, 112, 154, 0.3);
+        }
+
+        .tip-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gradient-dark);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--gradient-1);
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            margin-bottom: 1.5rem;
+            color: var(--neon-blue);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+            transform: translateX(5px);
+        }
+
+        .footer-contact p {
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator-result {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero {
+                padding: 10rem 0 5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                position: absolute;
+                top: 1.2rem;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1.5rem;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .calculator-section {
+                padding: 2.5rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-space);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-elements">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div id="particles-container"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-coins logo-icon"></i>
+                <span>LITERASI KEUANGAN REMAJA</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#fitur">Fitur</a></li>
+                    <li><a href="#kalkulator">Kalkulator</a></li>
+                    <li><a href="#modul">Modul</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Literasi Keuangan Terintegrasi untuk Remaja</h1>
+                <p>Jelajahi dunia finansial dengan cara yang seru dan interaktif! Temukan rahasia mengelola uang, berinvestasi, dan meraih kebebasan finansial sejak dini.</p> <a href="https://simplebooklet.com/ebooklentera">E-book Lentera</a>
+                <a href="#fitur" class="cta-button">Mulai Petualangan Finansial <i class="fas fa-rocket"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang">
+        <div class="section-bg"></div>
+        <div class="container">
+            <h2 class="section-title">Mengapa Literasi Keuangan Penting?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Mindset Finansial</h3>
+                    <p>Bentuk pola pikir yang tepat tentang uang sejak remaja untuk kesuksesan finansial di masa depan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Perlindungan Diri</h3>
+                    <p>Hindari penipuan finansial dan jebakan utang dengan pengetahuan yang memadai tentang keuangan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-network"></i>
+                    </div>
+                    <h3>Jaringan Keuangan</h3>
+                    <p>Bangun hubungan yang sehat dengan uang dan investasi untuk meraih impian finansial Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur -->
+    <section id="fitur">
+        <div class="section-bg"></div>
+        <div class="container">
+            <h2 class="section-title">Fitur Futuristik</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Financial Assistant</h3>
+                    <p>Dapatkan rekomendasi keuangan pribadi dari asisten virtual yang cerdas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gamifikasi Pembelajaran</h3>
+                    <p>Belajar keuangan melalui permainan yang seru dan kompetisi yang sehat.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>Simulasi Realitas</h3>
+                    <p>Alami situasi finansial nyata melalui simulasi interaktif yang aman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kalkulator -->
+    <section id="kalkulator">
+        <div class="container">
+            <h2 class="section-title">Kalkulator Futuristik</h2>
+            <div class="calculator-section">
+                <div class="calculator">
+                    <h3>Hitung Masa Depan Finansialmu</h3>
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label for="target"><i class="fas fa-bullseye"></i> Target Tabungan (Rp)</label>
+                            <input type="number" id="target" class="form-control" placeholder="Contoh: 10.000.000" min="0" value="10000000">
+                        </div>
+                        <div class="form-group">
+                            <label for="waktu"><i class="fas fa-clock"></i> Waktu (Bulan)</label>
+                            <input type="number" id="waktu" class="form-control" placeholder="Contoh: 24" min="1" value="24">
+                        </div>
+                        <div class="form-group">
+                            <label for="bunga"><i class="fas fa-chart-line"></i> Suku Bunga Tahunan (%)</label>
+                            <input type="number" id="bunga" class="form-control" placeholder="Contoh: 7" min="0" step="0.1" value="7">
+                        </div>
+                        <div class="form-group">
+                            <label for="awal"><i class="fas fa-piggy-bank"></i> Tabungan Awal (Rp)</label>
+                            <input type="number" id="awal" class="form-control" placeholder="Contoh: 1.000.000" min="0" value="1000000">
+                        </div>
+                        <button class="cta-button" id="hitungButton" style="grid-column: span 2;">Hitung Masa Depan <i class="fas fa-calculator"></i></button>
+                        <div class="calculator-result">
+                            <h4>Tabungan Per Bulan:</h4>
+                            <div class="result-value" id="hasil">Rp 0</div>
+                            <p id="keterangan">Masukkan data di atas untuk menghitung tabungan bulanan yang diperlukan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modul -->
+    <section id="modul">
+        <div class="section-bg"></div>
+        <div class="container">
+            <h2 class="section-title">Modul Pembelajaran Futuristik</h2>
+            <div class="modules-container">
+                <div class="module-card">
+                    <div class="module-header">
+                        <h3>Fintech & Crypto</h3>
+                        <p>Level: Advanced</p>
+                    </div>
+                    <div class="module-body">
+                        <p>Pelajari teknologi finansial terkini dan dunia cryptocurrency dengan pendekatan yang aman.</p>
+                        <ul>
+                            <li>Dasar-dasar blockchain</li>
+                            <li>Investasi crypto yang bertanggung jawab</li>
+                            <li>Keamanan digital wallet</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="padding: 12px 25px; font-size: 1rem; margin-top: 15px;">Jelajahi Modul</a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-header">
+                        <h3>Investasi Digital</h3>
+                        <p>Level: Intermediate</p>
+                    </div>
+                    <div class="module-body">
+                        <p>Kenali platform investasi digital yang cocok untuk generasi Z dan milenial.</p>
+                        <ul>
+                            <li>Robo-advisors</li>
+                            <li>Crowdfunding investasi</li>
+                            <li>Platform trading modern</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="padding: 12px 25px; font-size: 1rem; margin-top: 15px;">Jelajahi Modul</a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-header">
+                        <h3>Entrepreneurship Digital</h3>
+                        <p>Level: Expert</p>
+                    </div>
+                    <div class="module-body">
+                        <p>Kembangkan bisnis digital dan kelola keuangan usaha dengan teknologi terkini.</p>
+                        <ul>
+                            <li>Fintech untuk UMKM</li>
+                            <li>Pembiayaan digital</li>
+                            <li>Analytics keuangan bisnis</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="padding: 12px 25px; font-size: 1rem; margin-top: 15px;">Jelajahi Modul</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips -->
+    <section id="tips">
+        <div class="section-bg"></div>
+        <div class="container">
+            <h2 class="section-title">Tips Finansial Futuristik</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Digital Budgeting</h3>
+                    <p>Gunakan aplikasi budgeting dengan AI untuk melacak pengeluaran dan memberikan saran penghematan otomatis.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>Automated Investing</h3>
+                    <p>Manfaatkan robo-advisors untuk investasi otomatis berdasarkan profil risiko dan tujuan finansial Anda.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-fingerprint"></i>
+                    <h3>Financial Security</h3>
+                    <p>Lindungi aset digital dengan autentikasi biometrik dan dompet digital yang aman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-coins"></i> LITERASI KEUANGAN REMAJA
+                    </div>
+                    <p>Platform edukasi finansial futuristik untuk remaja Indonesia. Membekali generasi muda dengan keterampilan keuangan abad 21.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Jelajahi</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+                        <li><a href="#tentang"><i class="fas fa-chevron-right"></i> Tentang</a></li>
+                        <li><a href="#modul"><i class="fas fa-chevron-right"></i> Modul</a></li>
+                        <li><a href="#kalkulator"><i class="fas fa-chevron-right"></i> Kalkulator</a></li>
+                        <li><a href="#tips"><i class="fas fa-chevron-right"></i> Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Hubungi Kami</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Jakarta Future District, Indonesia</p>
+                    <p><i class="fab fa-instagram"></i> gosenusa.id</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Literasi Keuangan Terintegrasi untuk Remaja. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff00ff;"></i> for the future generation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 100; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random size
+                const size = Math.random() * 3 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .footer-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after click
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+        
+        // Kalkulator tabungan futuristik
+        const hitungButton = document.getElementById('hitungButton');
+        const hasilElement = document.getElementById('hasil');
+        const keteranganElement = document.getElementById('keterangan');
+        
+        hitungButton.addEventListener('click', function() {
+            const target = parseFloat(document.getElementById('target').value);
+            const waktu = parseFloat(document.getElementById('waktu').value);
+            const bunga = parseFloat(document.getElementById('bunga').value);
+            const awal = parseFloat(document.getElementById('awal').value);
+            
+            // Validasi input
+            if (!target || !waktu || !bunga || !awal || 
+                target <= 0 || waktu <= 0 || bunga < 0 || awal < 0) {
+                hasilElement.textContent = "Rp 0";
+                keteranganElement.textContent = "Harap isi semua data dengan benar.";
+                hasilElement.style.color = "#ff4757";
+                return;
+            }
+            
+            // Konversi bunga tahunan ke bulanan
+            const bungaBulanan = bunga / 100 / 12;
+            
+            // Hitung tabungan bulanan menggunakan rumus anuitas
+            const futureValue = target - awal * Math.pow(1 + bungaBulanan, waktu);
+            
+            let tabunganBulanan;
+            if (bungaBulanan === 0) {
+                tabunganBulanan = (target - awal) / waktu;
+            } else {
+                tabunganBulanan = (futureValue * bungaBulanan) / (Math.pow(1 + bungaBulanan, waktu) - 1);
+            }
+            
+            // Format angka ke Rupiah
+            const formatter = new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            });
+            
+            const formattedResult = formatter.format(Math.ceil(tabunganBulanan));
+            hasilElement.textContent = formattedResult;
+            
+            // Add animation effect
+            hasilElement.style.transform = 'scale(1.2)';
+            hasilElement.style.color = tabunganBulanan < 0 ? '#ff4757' : '#00ff9d';
+            setTimeout(() => {
+                hasilElement.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Berikan keterangan futuristik
+            if (tabunganBulanan < 0) {
+                keteranganElement.innerHTML = `<i class="fas fa-check-circle"></i> Tabungan awal Anda sudah melebihi target! Pertimbangkan untuk meningkatkan target.`;
+            } else if (tabunganBulanan > target / waktu) {
+                keteranganElement.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Target cukup ambisius! Pertimbangkan untuk menambah waktu atau mengurangi target.`;
+            } else {
+                keteranganElement.innerHTML = `<i class="fas fa-rocket"></i> Dengan menabung <strong>${formattedResult}</strong> per bulan, Anda akan mencapai target dalam <strong>${waktu} bulan</strong>.`;
+            }
+            
+            // Add confetti effect for positive result
+            if (tabunganBulanan > 0 && tabunganBulanan < target / waktu) {
+                createConfetti();
+            }
+        });
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#00f3ff', '#ff00ff', '#00ff9d', '#ffd60a', '#9d4edd'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '0';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.opacity = '0.8';
+                
+                document.body.appendChild(confetti);
+                
+                // Animate confetti
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${360 * Math.random()}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Inisialisasi kalkulator dengan nilai default
+        hitungButton.click();
+        
+        // Animasi scroll untuk section yang muncul
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                    
+                    // Add special effect for cards
+                    if (entry.target.classList.contains('feature-card') || 
+                        entry.target.classList.contains('module-card') || 
+                        entry.target.classList.contains('tip-card')) {
+                        entry.target.style.boxShadow = "0 25px 50px rgba(0, 243, 255, 0.3)";
+                        setTimeout(() => {
+                            entry.target.style.boxShadow = "";
+                        }, 1000);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Terapkan animasi pada elemen
+        document.querySelectorAll('section, .feature-card, .module-card, .tip-card').forEach(element => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(30px)";
+            element.style.transition = "opacity 0.6s ease, transform 0.6s ease, box-shadow 0.6s ease";
+            observer.observe(element);
+        });
+        
+        // Add floating effect to CTA button
+        const ctaButton = document.querySelector('.cta-button');
+        setInterval(() => {
+            ctaButton.style.transform = 'translateY(-5px)';
+            setTimeout(() => {
+                ctaButton.style.transform = 'translateY(0)';
+            }, 1000);
+        }, 2000);
+        
+        // Initialize particles when page loads
+        window.addEventListener('load', () => {
+            createParticles();
+            
+            // Add typing effect to hero text
+            const heroText = "Literasi Keuangan Terintegrasi untuk Remaja";
+            const heroElement = document.querySelector('.hero h1');
+            let i = 0;
+            
+            heroElement.textContent = '';
+            const typeWriter = setInterval(() => {
+                if (i < heroText.length) {
+                    heroElement.textContent += heroText.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeWriter);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
